@@ -1,0 +1,54 @@
+/* Tuca Care: design tokens 2.0 */
+/* Fontes hospedadas junto do aplicativo. Licença SIL OFL 1.1, em fontes/OFL-*.txt */
+@font-face{font-family:"Fraunces";src:url("fontes/fraunces-variavel.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fontes/figtree-variavel.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+:root{
+  /* Paleta oficial (não muda entre os modos) */
+  --agave:#176B60; --terracota:#C65B3D; --maiz:#E9B949;
+  --creme:#FAF5EB; --profundo:#183E38; --areia:#E8D8C3;
+
+  /* Papéis, modo claro */
+  --bg:var(--creme); --card:#FFFDF8; --ink:var(--profundo); --mut:#4C625D;
+  --line:#D9C7AF; --field:#8A7F70;
+  --action:var(--agave); --on-action:#FFFFFF; --tint:#EFE5D3;
+  --accent-text:#A3452B;
+  --ok:#DDF0E0; --ok-t:#1E6B3A;
+  --warn:#FCEBC0; --warn-t:#7A4B00;
+  --bad:#FBE1DD; --bad-t:#9F1F1F;
+  --info:#DDEBF6; --info-t:#1F5580;
+  --wait:#EFE7DA; --wait-t:#4A4A3F;
+  --chart:var(--agave); --focus:#C65B3D;
+
+  /* Famílias */
+  --font-title:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-text:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Vozes da Fraunces: opsz = contraste, SOFT = maciez, WONK = formas irregulares */
+  --voz-capa:"opsz" 144,"SOFT" 100,"WONK" 1;
+  --voz-titulo:"opsz" 72,"SOFT" 100,"WONK" 0;
+  --voz-secao:"opsz" 30,"SOFT" 60,"WONK" 0;
+
+  /* Escala */
+  --fs-sm:14px; --fs-aux:15px; --fs-md:16px; --fs-lead:18px;
+  --fs-h3:17px; --fs-h2:23px; --fs-h1:clamp(38px,6.2vw,64px); --fs-capa:clamp(64px,13vw,132px);
+  --fs-num:44px;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --canto:2px; --touch:48px; --move:180ms;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#10211E; --card:#162B27; --ink:#F3EDE1; --mut:#B4C5C0;
+  --line:#3B5650; --field:#7F9690;
+  --action:#6FC7B8; --on-action:#10211E; --tint:#1F3934; --accent-text:#F0A58D;
+  --ok:#1D3F2B; --ok-t:#9ADBAE; --warn:#453510; --warn-t:#F4CF78;
+  --bad:#4F211C; --bad-t:#FFB4A8; --info:#1D3A50; --info-t:#A9D2F2;
+  --wait:#2D423E; --wait-t:#D5DED9; --chart:#6FC7B8; --focus:#E9B949;
+}}
+:root[data-theme=dark]{
+  --bg:#10211E; --card:#162B27; --ink:#F3EDE1; --mut:#B4C5C0;
+  --line:#3B5650; --field:#7F9690;
+  --action:#6FC7B8; --on-action:#10211E; --tint:#1F3934; --accent-text:#F0A58D;
+  --ok:#1D3F2B; --ok-t:#9ADBAE; --warn:#453510; --warn-t:#F4CF78;
+  --bad:#4F211C; --bad-t:#FFB4A8; --info:#1D3A50; --info-t:#A9D2F2;
+  --wait:#2D423E; --wait-t:#D5DED9; --chart:#6FC7B8; --focus:#E9B949;
+}
