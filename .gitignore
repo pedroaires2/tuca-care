@@ -1,0 +1,11 @@
+# Endereços e impressões digitais: nunca publicar
+ambientes.json
+
+# Gerados por montar.ps1
+dev/
+publicar/
+publicar-google/
+publicar.zip
+demonstracao.html
+testes/servidor-montado.js
+testes/servidor-etapa1.js
