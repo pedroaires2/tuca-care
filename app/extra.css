@@ -1,0 +1,127 @@
+/* Tuca Care, etapa 1: complementos do aplicativo. Usa só os tokens aprovados */
+main:focus{outline:0}
+input[type=time],input[type=month],input[type=password],input[type=file]{width:100%;min-height:var(--touch);border:1.5px solid var(--field);border-radius:var(--canto);padding:10px 14px;background:var(--card)}
+input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appearance:none;text-align:left}
+#rede{margin-left:auto;margin-right:12px;font-size:var(--fs-sm)}
+/* Linha que abre um registro */
+button.row{width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;font:inherit;color:inherit;min-height:56px}
+button.row:first-of-type{border-top:0}
+.row~.row,.row~button.row{border-top:1px solid var(--line)}
+button.row:hover strong{text-decoration:underline;text-underline-offset:4px}
+.row .mut{overflow-wrap:anywhere}
+.row p{font-weight:400}
+.vazio{color:var(--mut);padding:8px 0 4px}
+.mais{margin-top:6px}
+.row>.btn{flex:none;white-space:nowrap}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.top{gap:4px}
+/* Janelas */
+dialog{max-height:calc(100dvh - 32px);overflow:auto}
+dialog form .field:first-of-type{border-top:0;padding-top:4px}
+dialog details>summary::after{content:"Mais detalhes"}
+dialog details[open]>summary::after{content:"Menos detalhes"}
+dialog dl{margin:8px 0 0}
+dialog dl>div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:10px 0}
+dialog dl>div:first-child{border-top:0}
+dt{color:var(--mut)}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+dialog ul.avisos{list-style:none;padding:0;margin:10px 0 0}
+dialog ul.avisos li{border-top:1px solid var(--line);padding:10px 0}
+dialog img.foto{width:100%;height:auto;display:block;margin-top:12px}
+dialog.larga{width:min(900px,calc(100vw - 32px))}
+.toast{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+/* Calendário: só no PC. No celular fica a lista */
+.cal{display:none}
+.cal .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .cab h2{margin:0}
+.cal table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{font-size:var(--fs-sm);font-weight:600;color:var(--mut);text-align:left;padding:6px}
+.cal td{border-top:1px solid var(--line);height:74px;vertical-align:top;padding:6px;font-variant-numeric:tabular-nums}
+.cal td.hoje{background:var(--tint);font-weight:700}
+.cal td span{display:block;font-size:var(--fs-sm);font-weight:500;line-height:1.25;margin-top:4px;color:var(--action);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal td span.atrasado{color:var(--bad-t)}
+.boasvindas{max-width:520px;padding-top:24px}
+.boasvindas .masc{width:150px;height:auto;display:block;margin:0 0 20px}
+.semnav main,.semnav .top{margin-left:auto}
+.perfil{margin:0}
+.perfil dt{flex:none}
+.prox .big{overflow-wrap:anywhere}
+@media(min-width:900px){.cal{display:block}.ag{grid-template-columns:3fr 2fr;align-items:start}.top{padding-top:18px}}
+
+/* Documentos */
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.filtros>div{min-width:0}.filtros>div:first-child{grid-column:1/-1}
+.filtros input,.filtros select{width:100%}
+.escolhas{border:0;padding:0;margin:14px 0 0;min-width:0}
+.escolha{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:400;margin:0}
+.escolha[hidden]{display:none}
+.escolha input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--action)}
+.escolha span span{display:block}
+.escolha strong{overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a.link{display:block;text-align:center}
+dialog h3{margin:24px 0 4px}
+.so-pc{display:none;margin-top:12px}
+@media(min-width:900px){.filtros{grid-template-columns:2fr 1fr 1fr}.filtros>div:first-child{grid-column:auto}.so-pc{display:block}}
+/* Leitura por IA */
+.toast{top:auto;width:auto;height:auto;border:0;overflow:visible}
+.recorte{position:relative;width:fit-content;max-width:100%;margin:14px auto 4px;touch-action:none;overflow:hidden}
+.recorte canvas{display:block;max-width:100%;max-height:46vh;width:auto;height:auto}
+.quadro{position:absolute;border:2px solid #fff;outline:9999px solid rgba(10,30,27,.55);cursor:move;touch-action:none}
+.canto{position:absolute;width:44px;height:44px;padding:0;border:0;background:none;touch-action:none}
+.canto::after{content:"";position:absolute;inset:12px;background:var(--maiz);border:2px solid #14322d}
+.canto.nw{left:-22px;top:-22px;cursor:nwse-resize}.canto.se{right:-22px;bottom:-22px;cursor:nwse-resize}
+.canto.ne{right:-22px;top:-22px;cursor:nesw-resize}.canto.sw{left:-22px;bottom:-22px;cursor:nesw-resize}
+.vista{position:sticky;top:-24px;z-index:2;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lupa{display:block;width:100%;max-height:30vh;overflow:auto;padding:0;border:0;background:none;cursor:zoom-in}
+.lupa img{display:block;width:100%;height:auto}
+.lupa.grande{cursor:zoom-out}.lupa.grande img{width:220%;max-width:none}
+.lido{border:0;border-top:3px solid var(--line);margin:22px 0 0;padding:4px 0 0;min-width:0}
+.lido legend{font-weight:700;padding:0 10px 0 0}
+.lido[disabled]{opacity:.6}
+.field label .tag{margin-left:8px}
+@media(min-width:900px){.conferir{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.lupa{max-height:70vh}.vista{border:0;top:0}.conferir .lido:first-child{margin-top:0}}
+/* O caminho do papel */
+.lido .res{margin:0 0 4px;font-size:1.05em}.lido .res strong{display:block;overflow-wrap:anywhere}.lido .res span{color:var(--mut)}
+dialog .corrigir>summary::after{content:"Corrigir"}dialog .corrigir[open]>summary::after{content:"Fechar correção"}
+dialog .opcoes{margin-top:14px}dialog .opcoes>summary::after,dialog .opcoes[open]>summary::after{content:"Mais opções"}
+main .opcoes>summary::after,main .opcoes[open]>summary::after{content:"Mais opções"}
+.trocar{display:inline-flex;width:auto;margin:0!important;padding:0 6px}
+textarea{width:100%;border:1.5px solid var(--field);border-radius:var(--canto);padding:10px 14px;background:var(--card);color:inherit;font:inherit;resize:vertical}
+/* Tuca Food */
+.racao{display:flex;align-items:center;gap:20px;width:100%;padding:4px 0 10px;border:0;background:none;text-align:left;color:inherit;font:inherit}
+button.racao:hover .ver{text-decoration-thickness:2px}
+.racao .txt{display:grid;gap:8px;min-width:0;justify-items:start;font-variant-numeric:tabular-nums}
+.racao .txt>span:first-child{font-weight:600;text-wrap:pretty}
+.racao .ver{color:var(--action);font-weight:600;font-size:var(--fs-aux);text-decoration:underline;text-underline-offset:4px}
+.bolsa{display:grid;justify-items:center;gap:4px;flex:none;width:112px}
+.bolsa .pct{font:700 32px/1.1 var(--font-text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bolsa img{display:block;width:100%;height:auto}
+.racao.grande .bolsa{width:168px}.racao.grande .pct{font-size:var(--fs-num)}
+.bolsa.medir{width:190px;margin:8px auto 0}.bolsa.medir .pct{font-size:var(--fs-num)}
+.pilha{position:relative;width:100%;aspect-ratio:330/384}
+.pilha img{position:absolute;inset:0;opacity:0;transition:opacity 160ms ease 120ms}
+.pilha img.on{opacity:1;transition:opacity 160ms ease}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:10px 0 0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(to right,var(--action) var(--p,0),var(--line) var(--p,0))}
+input[type=range]::-moz-range-track{height:8px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;background:var(--action)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--maiz);border:3px solid var(--action)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--maiz);border:3px solid var(--action)}
+.par{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.sugestao{padding-left:0;text-align:left}
+@media(max-width:360px){.racao.grande .bolsa{width:130px}.racao{gap:14px}}
+/* iPhone: data alinhada à esquerda, como os outros campos */
+input::-webkit-date-and-time-value{text-align:left}
+/* PDF, uma página por vez */
+.paginas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.paginas .btn{width:auto;margin:0;padding-inline:12px}.paginas span{white-space:nowrap}.paginas .btn[disabled]{opacity:.4}.paginas span{text-align:center}
+#arq .lupa{margin-top:12px}
+/* Remédios com horário */
+.remedios{margin-bottom:32px}.busca{margin-bottom:32px}.busca label{font:inherit;margin:0}
+.lidos.um .escolha{display:none}
+.row .sob{width:auto;margin:0;padding-left:0;text-align:left}
+dialog .ajuste>summary::after,dialog .ajuste[open]>summary::after{content:"Mudar dose, intervalo ou dias"}
+.remedio{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 6px;padding:14px 0}.remedio strong,.remedio span{display:block;overflow-wrap:anywhere}.remedio strong{font-size:1.15em}
+.resumo{font-weight:600;margin:16px 0 4px}.resumo:empty{display:none}
+dialog .outrahora>summary::after{content:"Dei em outra hora"}dialog .outrahora[open]>summary::after{content:"Dei em outra hora"}
+.livre{white-space:pre-line;overflow-wrap:anywhere;margin-top:8px}
